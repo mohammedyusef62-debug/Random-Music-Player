@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Music Player</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131d;color:white;font-family:Arial;padding:22px}
+h1{text-align:center;color:#55d6ff}
+.card{background:#202638;border-radius:20px;padding:22px;margin-top:25px;text-align:center}
+button{border:0;border-radius:13px;padding:14px;margin:6px;background:#2768d9;color:white;font-size:17px}
+button:active{transform:scale(.96)}
+input{width:100%;margin:20px 0}
+audio{width:100%;margin-top:20px}
+#name{color:#55d6ff;overflow-wrap:anywhere}
+#count{color:#aaa}
+</style>
+</head>
+<body>
+<h1>🎵 Random Music</h1>
+<div class="card">
+<h2>مشغل الموسيقى العشوائي</h2>
+<p>اختار الأغاني من جهازك</p>
+<input type="file" id="files" accept="audio/*" multiple>
+<h3 id="name">لم يتم اختيار أغاني</h3>
+<p id="count">0 أغنية</p>
+<audio id="player" controls></audio>
+<div>
+<button onclick="previous()">⏮ السابق</button>
+<button onclick="playPause()">▶ تشغيل</button>
+<button onclick="next()">التالي ⏭</button>
+</div>
+<button onclick="shuffle()">🔀 تشغيل عشوائي</button>
+</div>
+<script>
+let songs=[],order=[],index=0;
+const player=document.getElementById('player');
+const nameBox=document.getElementById('name');
+const count=document.getElementById('count');
+
+document.getElementById('files').onchange=e=>{
+songs=Array.from(e.target.files);
+order=songs.map((_,i)=>i);
+index=0;
+count.textContent=songs.length+' أغنية';
+if(songs.length)load();
+};
+
+function load(){
+let song=songs[order[index]];
+player.src=URL.createObjectURL(song);
+nameBox.textContent=song.name;
+player.play();
+}
+
+function next(){
+if(!songs.length)return;
+if(index>=order.length-1){
+order.sort(()=>Math.random()-.5);
+index=0;
+}else index++;
+load();
+}
+
+function previous(){
+if(!songs.length)return;
+index=(index-1+order.length)%order.length;
+load();
+}
+
+function playPause(){
+if(!songs.length)return;
+if(player.paused)player.play();
+else player.pause();
+}
+
+function shuffle(){
+if(!songs.length)return;
+order.sort(()=>Math.random()-.5);
+index=0;
+load();
+}
+
+player.onended=next;
+</script>
+</body>
+</html>
