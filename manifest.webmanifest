@@ -1,0 +1,14 @@
+
+{
+  "name": "Random Music Player",
+  "short_name": "Random Music",
+  "description": "مشغل الموسيقى العشوائي",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10131d",
+  "theme_color": "#10131d",
+  "lang": "ar",
+  "dir": "rtl"
+}
